@@ -24,6 +24,12 @@
     <string name="login_register">Crear una cuenta</string>
     <string name="login_error_empty">Completá todos los campos</string>
     <string name="login_error_email">Ingresá un correo válido</string>
+    <string name="login_error_credenciales">Email o contraseña incorrectos</string>
+    <string name="login_error_cuenta_existente">Ya existe una cuenta con ese email</string>
+    <string name="login_error_password_corta">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="login_error_red">Sin conexión. Revisá tu internet</string>
+    <string name="login_error_generico">No se pudo completar la operación</string>
+    <string name="login_cuenta_creada">¡Cuenta creada!</string>
 
     <!-- Explorar -->
     <string name="explorar_titulo">Explorar</string>

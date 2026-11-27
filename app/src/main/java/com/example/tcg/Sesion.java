@@ -1,10 +1,14 @@
 package com.example.tcg;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.FirebaseUserMetadata;
+
 import java.util.Calendar;
 
 /**
  * Datos del usuario logueado, compartidos entre pantallas mientras la app está abierta.
- * No hay backend todavía, así que todo vive en memoria.
+ * La autenticación la hace Firebase Auth; nombre y provincia por ahora viven en memoria.
  */
 public final class Sesion {
 
@@ -19,17 +23,27 @@ public final class Sesion {
     private Sesion() {
     }
 
-    public static void iniciar(String emailUsuario) {
-        email = emailUsuario;
-        nombre = getUsername();
+    public static void iniciar(FirebaseUser usuario) {
+        email = usuario.getEmail();
+        nombre = usuario.getDisplayName() != null && !usuario.getDisplayName().isEmpty()
+                ? usuario.getDisplayName()
+                : getUsername();
         provincia = null;
-        anioAlta = Calendar.getInstance().get(Calendar.YEAR);
+
+        // "Miembro desde": año en que se creó la cuenta en Firebase
+        Calendar calendario = Calendar.getInstance();
+        FirebaseUserMetadata metadata = usuario.getMetadata();
+        if (metadata != null) {
+            calendario.setTimeInMillis(metadata.getCreationTimestamp());
+        }
+        anioAlta = calendario.get(Calendar.YEAR);
         cantidadCartas = 0;
         cantidadResenas = 0;
         rating = 0f;
     }
 
     public static void cerrar() {
+        FirebaseAuth.getInstance().signOut();
         email = null;
         nombre = null;
         provincia = null;
